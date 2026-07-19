@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#ff5fa2" />
+<title>iPhone 🙃</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #ffd1ec 0%, #ff9ecd 35%, #ff6fb5 70%, #c86bff 100%);
+    background-size: 200% 200%;
+    animation: fonsurish 12s ease infinite;
+    position: relative;
+  }
+
+  @keyframes fonsurish {
+    0%   { background-position: 0% 0%; }
+    50%  { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+  }
+
+  /* miltirayotgan yulduzchalar / pufakchalar */
+  .pufak {
+    position: absolute;
+    bottom: -60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    animation: kotaril linear infinite;
+    pointer-events: none;
+  }
+  @keyframes kotaril {
+    0%   { transform: translateY(0) scale(1); opacity: 0; }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+  }
+
+  /* yaltirab turadigan yulduzlar */
+  .yulduz {
+    position: absolute;
+    color: #fff;
+    pointer-events: none;
+    z-index: 2;
+    text-shadow: 0 0 6px #fff, 0 0 12px #ffd6f2;
+    animation: yaltira ease-in-out infinite;
+  }
+  @keyframes yaltira {
+    0%, 100% { opacity: 0.15; transform: scale(0.7) rotate(0deg); }
+    50%      { opacity: 1;    transform: scale(1.2) rotate(20deg); }
+  }
+
+  /* sahna */
+  .sahna {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .sarlavha { margin-top: 26px; }
+
+  /* osmondan osilib turgan iphone */
+  .ip {
+    font-size: 130px;
+    line-height: 1;
+    display: inline-block;
+    transform-origin: 50% 0%;        /* tepadan osilgandek */
+    animation: osil 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 18px 24px rgba(150, 20, 90, 0.35));
+  }
+  @keyframes osil {
+    0%   { transform: rotate(-16deg); }
+    50%  { transform: rotate(16deg); }
+    100% { transform: rotate(-16deg); }
+  }
+
+  /* osilib turgan "ip" (arqon) */
+  .arqon {
+    width: 4px;
+    height: 150px;
+    margin-bottom: -20px;
+    background: linear-gradient(#ffffff, rgba(255,255,255,0.85));
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(255,255,255,0.9);
+    position: relative;
+    transform-origin: 50% 0%;
+    animation: arqonchayqal 3.2s ease-in-out infinite;
+  }
+  @keyframes arqonchayqal {
+    0%   { transform: rotate(-8deg); }
+    50%  { transform: rotate(8deg); }
+    100% { transform: rotate(-8deg); }
+  }
+  /* tepada arqon bog'langan tugun (kamera/ilgak) */
+  .arqon::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 12px rgba(255,255,255,0.9);
+  }
+
+  .sarlavha {
+    color: #fff;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-shadow: 0 3px 10px rgba(180, 30, 110, 0.45);
+  }
+  .ostsarlavha {
+    color: rgba(255,255,255,0.92);
+    font-size: 16px;
+    font-weight: 500;
+    max-width: 280px;
+    line-height: 1.5;
+    text-shadow: 0 2px 6px rgba(180, 30, 110, 0.35);
+  }
+
+  .tugma {
+    margin-top: 8px;
+    padding: 14px 34px;
+    border: none;
+    border-radius: 30px;
+    background: #fff;
+    color: #ff4fa0;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(180, 30, 110, 0.35);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .tugma:active { transform: scale(0.94); }
+
+  /* faqat iphone ko'rinishida bo'lsin — keng ekranda telefon ramkasi */
+  @media (min-width: 500px) {
+    body { background: #1c1c1e; }
+    .ramka {
+      width: 390px;
+      height: 844px;
+      max-height: 92vh;
+      border-radius: 55px;
+      background: linear-gradient(160deg, #ffd1ec 0%, #ff9ecd 35%, #ff6fb5 70%, #c86bff 100%);
+      background-size: 200% 200%;
+      animation: fonsurish 12s ease infinite;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 12px #0a0a0a, 0 30px 60px rgba(0,0,0,0.6);
+    }
+    .oznegi {                 /* dynamic island */
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 34px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 20;
+    }
+  }
+  @media (max-width: 499px) {
+    .oznegi { display: none; }
+    .ramka { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+  <div class="ramka">
+    <div class="oznegi"></div>
+    <div class="sahna">
+      <div class="arqon"></div>
+      <div class="ip" id="ip">🙃</div>
+      <div class="sarlavha">iPhone 🙃</div>
+      <div class="ostsarlavha">Ой, я случайно повис... только не смейся, ладно? 🙃</div>
+      <button class="tugma" id="tugma">Нажми меня 💖</button>
+    </div>
+  </div>
+
+<script>
+  // pufakchalar yaratish
+  const body = document.querySelector('.ramka') || document.body;
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'pufak';
+    const o = 8 + Math.random() * 34;
+    p.style.width = o + 'px';
+    p.style.height = o + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    body.appendChild(p);
+  }
+
+  // ko'plab yaltiroq yulduzlar
+  const yulduzlar = ['✦','✧','⭐','✨','🌟','⭑','✩'];
+  for (let i = 0; i < 45; i++) {
+    const y = document.createElement('div');
+    y.className = 'yulduz';
+    y.textContent = yulduzlar[Math.floor(Math.random()*yulduzlar.length)];
+    y.style.left = Math.random()*100 + '%';
+    y.style.top = Math.random()*100 + '%';
+    y.style.fontSize = (8 + Math.random()*20) + 'px';
+    y.style.animationDuration = (1.2 + Math.random()*2.6) + 's';
+    y.style.animationDelay = (Math.random()*3) + 's';
+    body.appendChild(y);
+  }
+
+  // tugma bosilganda iphone aylanadi + jismoniy konfetti portlashi
+  const ip = document.getElementById('ip');
+  const emojilar = ['📱','💖','✨','🙃','💜','🩷','⭐','🎉','💫','🌸'];
+  const tugma = document.getElementById('tugma');
+  const sahna = body; // .ramka yoki body — position:relative
+
+  function konfettiPortlat(x, y) {
+    const N = 34;
+    for (let i = 0; i < N; i++) {
+      const e = document.createElement('div');
+      e.textContent = emojilar[Math.floor(Math.random()*emojilar.length)];
+      e.style.position = 'absolute';
+      e.style.left = '0';
+      e.style.top = '0';
+      e.style.fontSize = (18 + Math.random()*26) + 'px';
+      e.style.zIndex = 80;
+      e.style.pointerEvents = 'none';
+      e.style.willChange = 'transform, opacity';
+      sahna.appendChild(e);
+
+      // boshlang'ich tezlik — yuqoriga va atrofga otiladi
+      const burchak = Math.random() * Math.PI * 2;
+      const kuch = 6 + Math.random() * 9;
+      let vx = Math.cos(burchak) * kuch;
+      let vy = Math.sin(burchak) * kuch - (8 + Math.random()*6); // tepaga turtki
+      let px = x, py = y;
+      let aylanish = Math.random()*360;
+      const aylTez = (Math.random()-0.5) * 24;
+      let umr = 0;
+      const maxUmr = 90 + Math.random()*40; // freym
+
+      function qadam() {
+        umr++;
+        vy += 0.45;          // gravitatsiya
+        vx *= 0.99;          // havo qarshiligi
+        px += vx;
+        py += vy;
+        aylanish += aylTez;
+        const opacity = Math.max(0, 1 - umr / maxUmr);
+        e.style.transform = `translate(${px}px, ${py}px) rotate(${aylanish}deg)`;
+        e.style.opacity = opacity;
+        if (umr < maxUmr) {
+          requestAnimationFrame(qadam);
+        } else {
+          e.remove();
+        }
+      }
+      requestAnimationFrame(qadam);
+    }
+  }
+
+  tugma.addEventListener('click', () => {
+    ip.style.transition = 'transform 0.8s cubic-bezier(.2,1.4,.4,1)';
+    ip.style.transform = 'rotate(720deg) scale(1.35)';
+    setTimeout(() => { ip.style.transition = ''; ip.style.transform = ''; }, 850);
+
+    // konfetti tugma o'rnidan portlasin
+    const sr = sahna.getBoundingClientRect();
+    const tr = tugma.getBoundingClientRect();
+    const x = tr.left - sr.left + tr.width / 2;
+    const y = tr.top - sr.top + tr.height / 2;
+    konfettiPortlat(x, y);
+  });
+</script>
+</body>
+</html>
